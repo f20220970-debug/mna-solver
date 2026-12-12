@@ -1,0 +1,15 @@
+[project]
+name = "mna-solver"
+version = "0.1.0"
+description = "Sparse Modified Nodal Analysis circuit solver: DC, diodes and transients"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mna = "mna.cli:main"
+
+[tool.setuptools]
+packages = ["mna"]
