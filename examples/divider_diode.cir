@@ -1,0 +1,7 @@
+Resistor divider into a forward-biased diode
+V1 in 0 DC 5
+R1 in a 1k
+R2 a b 2.2k
+D1 b 0
+.op
+.end
