@@ -44,12 +44,14 @@ class Circuit:
 
     @property
     def nodes(self) -> list[str]:
-        seen = []
+        # dict keeps first-seen order with O(1) membership; a list made
+        # this quadratic and it dominated run time on large netlists.
+        seen: dict[str, None] = {}
         for e in self.elements:
             for n in (e.n1, e.n2):
-                if n not in GROUND and n not in seen:
-                    seen.append(n)
-        return seen
+                if n not in GROUND:
+                    seen.setdefault(n)
+        return list(seen)
 
 
 def _logical_lines(text: str):
